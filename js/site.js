@@ -84,6 +84,35 @@
   }, { rootMargin: '-50% 0px -50% 0px' });
   document.querySelectorAll('.step').forEach((s) => steps.observe(s));
 
+  // Exhibition: vertical scrolling walks along the wall on larger screens.
+  const show = document.querySelector('.show');
+  const wall = show.querySelector('.wall');
+  const works = wall.querySelector('ul');
+  const roomy = matchMedia('(min-width: 961px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  let distance = 0;
+  let queued = false;
+  const walk = () => {
+    queued = false;
+    if (!distance) return;
+    const nav = parseFloat(getComputedStyle(show.firstElementChild).top);
+    const at = Math.min(distance, Math.max(0, nav - show.getBoundingClientRect().top));
+    works.style.transform = `translateX(${-at}px)`;
+  };
+  const hang = () => {
+    show.classList.toggle('pinned', roomy.matches);
+    distance = roomy.matches ? Math.max(0, works.offsetWidth - wall.clientWidth) : 0;
+    show.style.height = distance ? `${show.firstElementChild.offsetHeight + distance}px` : '';
+    wall.tabIndex = roomy.matches ? -1 : 0;
+    works.style.transform = '';
+    walk();
+  };
+  hang();
+  addEventListener('resize', hang);
+  document.fonts.ready.then(hang);
+  addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(walk); }
+  }, { passive: true });
+
   const weeks = document.querySelector('.weeks');
   new IntersectionObserver((entries, io) => {
     if (entries.some((e) => e.isIntersecting)) { weeks.classList.add('seen'); io.disconnect(); }

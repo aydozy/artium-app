@@ -135,6 +135,33 @@ section { padding-block: clamp(88px, 11vw, 168px) 0; }
 .picker img { flex: 1; min-width: 0; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
 .picker img.on { outline: 2px solid var(--text); outline-offset: 3px; }
 
+/* Exhibition: the app's dark wall. Pinned and moved by scrolling where there
+   is room (site.js adds .pinned), otherwise swiped sideways. */
+.show { --h: clamp(230px, 47svh, 540px); }
+.show .head { margin-bottom: clamp(28px, 5svh, 56px); gap: 16px; }
+.wall { overflow-x: auto; scrollbar-width: none; }
+.wall::-webkit-scrollbar { display: none; }
+.wall ul { display: flex; align-items: center; gap: clamp(32px, 5vw, 80px); width: max-content; padding: 0 var(--gutter); list-style: none; }
+.work img, .poster > img:first-child { border: 3px solid #4c4c50; padding: 4px; background: var(--bg); }
+.work img { height: var(--h); width: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.work.small img { height: calc(var(--h) * .68); }
+.work p { display: grid; margin-top: 14px; line-height: 1.45; }
+.work span, .wall small { color: var(--text-2); font-size: .9375rem; }
+.work strong { font-weight: 600; }
+.show-title { width: min(70vw, 5.2em); font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -.03em; }
+.show-title strong { display: block; font-weight: 600; }
+.show-title small { display: block; margin-top: 18px; letter-spacing: 0; line-height: 1.4; }
+.poster { height: calc(var(--h) + 76px); width: calc((var(--h) + 76px) * .5625); display: flex; flex-direction: column; justify-content: center; padding: 0 calc(var(--h) * .045); background: var(--bg); outline: 1px solid var(--border); }
+.poster > img:first-child { width: 78%; aspect-ratio: 4 / 5; object-fit: cover; }
+.poster strong { font-size: calc(var(--h) * .092); font-weight: 700; letter-spacing: -.035em; line-height: 1.06; margin: 18px 0 8px; }
+.poster small { font-size: .8125rem; line-height: 1.4; }
+.poster b { font-weight: inherit; }
+.poster-logo { width: 64px; margin-top: 12px; }
+.show.pinned { padding-top: 0; margin-top: clamp(88px, 11vw, 168px); }
+.pinned .show-pin { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.pinned .wall { overflow: visible; }
+.pinned .wall ul { will-change: transform; }
+
 /* Free */
 .free { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 140px); align-items: end; padding-inline: var(--gutter); }
 .free .lede { margin-top: 24px; }
